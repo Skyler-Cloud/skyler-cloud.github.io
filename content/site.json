@@ -1,5 +1,5 @@
 {
-  "name": "your name",
+  "name": "Lillian Wang",
   "homeWritingLimit": 3,
   "modeCategories": {
     "academic": [
@@ -13,23 +13,52 @@
     ]
   },
   "academic": {
-    "bio": "I’m interested in cryptography and theoretical computer science, particularly zero-knowledge proofs and secure computation.",
-    "description": "Research, papers and technical writing.",
-    "portrait": "assets/academic-portrait.svg",
-    "portraitAlt": "Illustrative placeholder for the academic portrait",
+    "bio": "I’m an undergraduate studying computer science and mathematics at MIT. I’m interested in cryptography, particularly privacy-preserving computation, secure multiparty computation, and reducing trust assumptions in distributed systems.",
+    "description": "Cryptography research, papers, and technical writing.",
+    "portrait": "assets/profile-portrait.jpg",
+    "portraitAlt": "Portrait of Lillian Wang",
     "email": "",
     "cv": "",
-    "github": "",
-    "education": [],
-    "papers": []
+    "github": "https://github.com/Skyler-Cloud",
+    "education": [
+      {
+        "institution": "Massachusetts Institute of Technology",
+        "degree": "Computer Science and Mathematics",
+        "dates": "Class of 2027"
+      }
+    ],
+    "papers": [
+      {
+        "id": "bitcoin-vault-comparison",
+        "title": "A Comparison of Bitcoin Covenant Proposals for Vaults",
+        "authors": "Lillian Wang",
+        "venue": "MIT Digital Currency Initiative · Technical report",
+        "year": 2026,
+        "summary": "A comparison of proposed Bitcoin covenant mechanisms for vaults, including withdrawal flexibility, fee management, operational complexity, and on-chain cost. Also discussed on Delving Bitcoin and featured in Bitcoin Optech.",
+        "url": "https://www.dci.mit.edu/posts/bitcoin-vault-comparison",
+        "pdf": "https://raw.githubusercontent.com/Skyler-Cloud/Bitcoin-Vault-Comparison/main/bitcoin-vault-comparison.pdf",
+        "code": "https://github.com/Skyler-Cloud/Bitcoin-Vault-Comparison"
+      },
+      {
+        "id": "payment-tokens",
+        "title": "Designing Payment Tokens for Safety, Integrity, Interoperability, and Usability",
+        "authors": "Wee Kee Toh, Michael Maurer, Emma Landriault, Ashwanth Samuel, Lillian Wang, Neha Narula",
+        "venue": "MIT Digital Currency Initiative and Kinexys by J.P. Morgan · Industry report",
+        "year": 2025,
+        "summary": "Design and implementation of interoperable payment token infrastructure for regulated financial institutions.",
+        "url": "https://www.dci.mit.edu/projects/designing-payment-tokens-for-safety-integrity-interoperability-and-usability",
+        "pdf": "https://www.jpmorgan.com/kinexys/documents/designing-payment-tokens-for-safety-integrity-interoperability-usability.pdf",
+        "code": "https://github.com/mit-dci/payment-tokens"
+      }
+    ]
   },
   "personal": {
     "bio": "Hello! I’m interested in mathematics, computer science, cryptography, and making things. This is a little collection of what I’m learning, thinking about, and creating.",
     "description": "A little collection of what I’m learning, thinking about, and creating.",
-    "portrait": "assets/portrait.svg",
-    "portraitAlt": "Illustrative placeholder for your portrait",
+    "portrait": "assets/profile-portrait.jpg",
+    "portraitAlt": "Portrait of Lillian Wang",
     "email": "",
-    "contact": "Reach out if you’d like to grab a coffee!",
+    "contact": "",
     "homeGalleryLimit": 5
   }
 }

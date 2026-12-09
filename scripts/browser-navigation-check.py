@@ -53,24 +53,38 @@ with tempfile.TemporaryDirectory() as temp:
                     page.set_viewport_size({"width":390,"height":844})
                     navigate("View gallery →", "personal/gallery/")
                     page.locator("[data-filter='artwork']").click()
-                    assert page.locator(".gallery-item:not([hidden])").count() > 0
                     assert page.locator(".gallery-item:not([hidden])[data-category='photography']").count() == 0
+                    if page.locator(".gallery-item:not([hidden])").count() == 0:
+                        expect(page.locator(".empty-state")).to_be_visible()
                     navigate("Academic", "academic/", page.get_by_role("navigation", name="Website section"))
                     expect(page.locator("html")).to_have_attribute("data-mode", "academic")
                     navigate("All writing →", "academic/writing/")
                     page.locator("[data-filter='technical']").click()
                     expect(page.locator("[data-view='technical']")).to_be_visible()
                     expect(page.locator("[data-view='all']")).to_be_hidden()
-                    navigate("A note on zero-knowledge proofs", "academic/writing/zero-knowledge/", page.locator("[data-view='technical']"))
-                    expect(page.locator(".katex").first).to_be_visible()
-                    expect(page.locator("link[href$='vendor/katex/katex.min.css']")).to_have_count(1)
-                    page.evaluate("document.fonts.ready")
-                    assert page.evaluate("document.fonts.check('16px KaTeX_Main')")
-                    page.go_back()
-                    expect(page).to_have_url(url + "academic/writing/")
-                    expect(page.locator("html")).to_have_attribute("data-mode", "academic")
-                    page.go_forward()
-                    expect(page).to_have_url(url + "academic/writing/zero-knowledge/")
+                    technical = page.locator("[data-view='technical'] .writing-entry h3 a")
+                    if technical.count():
+                        article = technical.first
+                        article_path = article.get_attribute("href")
+                        article_url = url.rstrip("/") + "/" + article_path.removeprefix(base)
+                        article.click()
+                        expect(page).to_have_url(article_url)
+                        if page.locator(".katex").count():
+                            expect(page.locator(".katex").first).to_be_visible()
+                            expect(page.locator("link[href$='vendor/katex/katex.min.css']")).to_have_count(1)
+                            page.evaluate("document.fonts.ready")
+                            assert page.evaluate("document.fonts.check('16px KaTeX_Main')")
+                        page.go_back()
+                        expect(page).to_have_url(url + "academic/writing/")
+                        expect(page.locator("html")).to_have_attribute("data-mode", "academic")
+                        page.go_forward()
+                        expect(page).to_have_url(article_url)
+                    else:
+                        expect(page.locator("[data-view='technical']")).to_contain_text("No published writing yet.")
+                        page.go_back()
+                        expect(page).to_have_url(url + "academic/")
+                        page.go_forward()
+                        expect(page).to_have_url(url + "academic/writing/")
                     assert page.evaluate("window.__navigationTest") == 42
                     navigate("Personal", "personal/writing/", page.get_by_role("navigation", name="Website section"))
                     expect(page.locator("html")).to_have_attribute("data-mode", "personal")
@@ -116,7 +130,11 @@ with tempfile.TemporaryDirectory() as temp:
                     link.hover()
                     ink = link.evaluate("(el)=>el.style.getPropertyValue('--hover-color')")
                     assert ink in bands
-                    motion.locator(".writing-entry .properties").first.hover()
+                    metadata = motion.locator(".writing-entry .properties, .writing-entry .meta")
+                    if metadata.count():
+                        metadata.first.hover()
+                    else:
+                        motion.mouse.move(2,2)
                     link.hover()
                     next_ink = link.evaluate("(el)=>el.style.getPropertyValue('--hover-color')")
                     assert next_ink != ink and next_ink in bands
@@ -136,28 +154,31 @@ with tempfile.TemporaryDirectory() as temp:
                     assert motion.locator(".portrait-flip-layer").count() == 0
                     expect(motion.locator(".dream-scene")).to_be_hidden()
                     assert motion.locator(".home-profile").evaluate("(el)=>getComputedStyle(el).backgroundColor") == "rgba(99, 75, 151, 0.29)"
-                    personal_link = motion.locator(".writing-entry h3 a").first
-                    personal_row = personal_link.locator("xpath=ancestor::article")
-                    motion.mouse.move(2,2)
-                    row_before = personal_row.bounding_box()
-                    personal_link.hover()
-                    motion.wait_for_function("getComputedStyle(document.querySelector('.writing-entry:hover .dream-entry-content')).transform !== 'none'")
-                    assert personal_row.bounding_box() == row_before
-                    assert personal_row.locator(".dream-entry-content").evaluate("(el)=>getComputedStyle(el).transform") != "none"
-                    expect(personal_link).to_have_css("color","rgb(255, 255, 255)")
-                    expect(personal_link).to_have_css("background-image","none")
-                    expect(personal_row.locator(".dream-entry-frame")).to_have_css("opacity","1")
-                    colors = personal_row.evaluate("(el)=>[el.style.getPropertyValue('--dream-frame-back'),el.style.getPropertyValue('--dream-frame-front')]")
-                    assert all(colors) and colors[0]!=colors[1]
-                    for part in ("back","front"):
-                        shape = personal_row.locator(".dream-entry-frame-"+part)
-                        assert shape.evaluate("(el)=>getComputedStyle(el).fill") != "none"
-                        expect(shape).to_have_css("stroke","none")
-                    motion.mouse.move(2,2)
-                    personal_link.hover()
-                    assert personal_row.evaluate("(el)=>[el.style.getPropertyValue('--dream-frame-back'),el.style.getPropertyValue('--dream-frame-front')]") != colors
-                    for el in personal_row.locator(".meta, .summary, .rating").all():
-                        expect(el).to_have_css("color","rgb(255, 255, 255)")
+                    if motion.locator(".writing-entry h3 a").count():
+                        personal_link = motion.locator(".writing-entry h3 a").first
+                        personal_row = personal_link.locator("xpath=ancestor::article")
+                        motion.mouse.move(2,2)
+                        row_before = personal_row.bounding_box()
+                        personal_link.hover()
+                        motion.wait_for_function("getComputedStyle(document.querySelector('.writing-entry:hover .dream-entry-content')).transform !== 'none'")
+                        assert personal_row.bounding_box() == row_before
+                        assert personal_row.locator(".dream-entry-content").evaluate("(el)=>getComputedStyle(el).transform") != "none"
+                        expect(personal_link).to_have_css("color","rgb(255, 255, 255)")
+                        expect(personal_link).to_have_css("background-image","none")
+                        expect(personal_row.locator(".dream-entry-frame")).to_have_css("opacity","1")
+                        colors = personal_row.evaluate("(el)=>[el.style.getPropertyValue('--dream-frame-back'),el.style.getPropertyValue('--dream-frame-front')]")
+                        assert all(colors) and colors[0]!=colors[1]
+                        for part in ("back","front"):
+                            shape = personal_row.locator(".dream-entry-frame-"+part)
+                            assert shape.evaluate("(el)=>getComputedStyle(el).fill") != "none"
+                            expect(shape).to_have_css("stroke","none")
+                        motion.mouse.move(2,2)
+                        personal_link.hover()
+                        assert personal_row.evaluate("(el)=>[el.style.getPropertyValue('--dream-frame-back'),el.style.getPropertyValue('--dream-frame-front')]") != colors
+                        for el in personal_row.locator(".meta, .summary, .rating").all():
+                            expect(el).to_have_css("color","rgb(255, 255, 255)")
+                    else:
+                        expect(motion.locator(".home-content")).to_contain_text("No published writing yet.")
                     motion.evaluate("""window.__wakeMidpoint=null;document.addEventListener('astro:after-swap',()=>{window.__wakeMidpoint={mode:document.documentElement.dataset.mode,phase:document.documentElement.dataset.wakePhase,at:performance.now()}})""")
                     motion.get_by_role("navigation",name="Website section").get_by_role("link",name="Academic",exact=True).click()
                     motion.wait_for_function("window.__wake.some(x=>x[0]==='academic'&&x[1]==='in')")
