@@ -1,5 +1,5 @@
 {
-  "name": "your name",
+  "name": "Lillian Wang",
   "homeWritingLimit": 3,
   "modeCategories": {
     "academic": [
@@ -15,21 +15,21 @@
   "academic": {
     "bio": "I’m interested in cryptography and theoretical computer science, particularly zero-knowledge proofs and secure computation.",
     "description": "Research, papers and technical writing.",
-    "portrait": "assets/academic-portrait.svg",
-    "portraitAlt": "Illustrative placeholder for the academic portrait",
-    "email": "",
+    "portrait": "assets/profile-portrait.jpg",
+    "portraitAlt": "Portrait of Lillian Wang",
+    "email": "lilly.lezhi@gmail.com",
     "cv": "",
-    "github": "",
+    "github": "https://github.com/Skyler-Cloud",
     "education": [],
     "papers": []
   },
   "personal": {
     "bio": "Hello! I’m interested in mathematics, computer science, cryptography, and making things. This is a little collection of what I’m learning, thinking about, and creating.",
     "description": "A little collection of what I’m learning, thinking about, and creating.",
-    "portrait": "assets/portrait.svg",
-    "portraitAlt": "Illustrative placeholder for your portrait",
-    "email": "",
-    "contact": "Reach out if you’d like to grab a coffee!",
+    "portrait": "assets/personal-profile.webp",
+    "portraitAlt": "Lillian Wang surrounded by purple illuminated lanterns",
+    "email": "lilly.lezhi@gmail.com",
+    "contact": "Reach out to me here :D",
     "homeGalleryLimit": 5
   }
 }
