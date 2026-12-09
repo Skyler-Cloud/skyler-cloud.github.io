@@ -116,7 +116,14 @@ with tempfile.TemporaryDirectory() as temp:
                         for selector in snapshots[0]:
                             # Different bio lengths and featured content can affect
                             # height, but not their top-left position or width.
-                            fields = (0,1,2,3) if selector in (".home-profile .masthead h1", ".portrait-stage") else (0,1,2)
+                            # The heading uses different fonts in each theme, so its
+                            # intrinsic text width may differ even when its anchor is identical.
+                            if selector == ".home-profile .masthead h1":
+                                fields = (0,1,3)
+                            elif selector == ".portrait-stage":
+                                fields = (0,1,2,3)
+                            else:
+                                fields = (0,1,2)
                             if width < 800 and selector == ".home-content":
                                 # Stacked content follows the variable-length intro.
                                 fields = (0,2)
