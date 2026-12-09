@@ -62,6 +62,10 @@ with tempfile.TemporaryDirectory() as temp:
                     assert page.locator(".gallery-item:not([hidden])[data-category='photography']").count() == 0
                     navigate("Academic", "academic/", page.get_by_role("navigation", name="Website section"))
                     expect(page.locator("html")).to_have_attribute("data-mode", "academic")
+                    expect(page.locator(".home-profile .contact")).to_have_text("GitHub | Email | Résumé")
+                    expect(page.locator(".home-profile .contact").get_by_role("link",name="Résumé",exact=True)).to_have_attribute("href",base+"assets/resume.pdf")
+                    resume_response = page.request.get(url+"assets/resume.pdf")
+                    assert resume_response.ok and resume_response.body().startswith(b"%PDF-")
                     navigate("All writing →", "academic/writing/")
                     page.locator("[data-filter='technical']").click()
                     expect(page.locator("[data-view='technical']")).to_be_visible()
