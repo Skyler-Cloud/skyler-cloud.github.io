@@ -36,8 +36,7 @@
         "year": 2026,
         "summary": "A comparison of proposed Bitcoin covenant mechanisms for vaults, including withdrawal flexibility, fee management, operational complexity, and on-chain cost. Also discussed on Delving Bitcoin and featured in Bitcoin Optech.",
         "url": "https://www.dci.mit.edu/posts/bitcoin-vault-comparison",
-        "pdf": "https://raw.githubusercontent.com/Skyler-Cloud/Bitcoin-Vault-Comparison/main/bitcoin-vault-comparison.pdf",
-        "code": "https://github.com/Skyler-Cloud/Bitcoin-Vault-Comparison"
+        "pdf": "https://raw.githubusercontent.com/Skyler-Cloud/Bitcoin-Vault-Comparison/main/bitcoin-vault-comparison.pdf"
       },
       {
         "id": "payment-tokens",
