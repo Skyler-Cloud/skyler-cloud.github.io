@@ -41,6 +41,11 @@ with tempfile.TemporaryDirectory() as temp:
                     nav = page.get_by_role("navigation", name="Website section")
                     navigate("Personal", "personal/", nav)
                     expect(page.locator("html")).to_have_attribute("data-mode", "personal")
+                    expect(page.locator(".home-profile h1")).to_have_text("Lillian Wang")
+                    expect(page.locator(".home-profile .contact a")).to_have_text("Reach out to me here :D")
+                    expect(page.locator(".home-profile .contact a")).to_have_attribute("href","mailto:lilly.lezhi@gmail.com")
+                    expect(page.locator(".home-profile .portrait")).to_have_attribute("src",base+"assets/personal-profile.webp")
+                    page.wait_for_function("document.querySelector('.home-profile .portrait').naturalWidth > 0")
                     assert page.locator("html").get_attribute("data-dream-frame") is None
                     assert page.locator("html").get_attribute("data-wake-phase") is None
                     assert page.locator(".home-layout").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 1
@@ -58,6 +63,9 @@ with tempfile.TemporaryDirectory() as temp:
                         expect(page.locator(".empty-state")).to_be_visible()
                     navigate("Academic", "academic/", page.get_by_role("navigation", name="Website section"))
                     expect(page.locator("html")).to_have_attribute("data-mode", "academic")
+                    expect(page.locator(".home-profile .contact")).to_have_text("GitHub | Email")
+                    expect(page.locator(".home-profile .contact a").nth(1)).to_have_attribute("href","mailto:lilly.lezhi@gmail.com")
+                    expect(page.locator(".home-profile .portrait")).to_have_css("filter","none")
                     navigate("All writing →", "academic/writing/")
                     page.locator("[data-filter='technical']").click()
                     expect(page.locator("[data-view='technical']")).to_be_visible()

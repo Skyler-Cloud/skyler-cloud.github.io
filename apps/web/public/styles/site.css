@@ -60,8 +60,7 @@ html[data-mode=personal] .site-mark{color:#b3a6e8}
 .portrait{position:relative;z-index:1;width:136px;aspect-ratio:4/5}
 .character-slot{position:absolute;pointer-events:none;z-index:2;inset:0;overflow:visible}
 .home-profile .bio{line-height:1.55}
-html[data-mode=academic] .portrait{border:2px solid #333;filter:grayscale(1);transition:filter .55s}
-html[data-mode=academic] .portrait:hover,html[data-mode=academic] .portrait:focus-visible{filter:none}
+html[data-mode=academic] .portrait{border:2px solid #333}
 html[data-mode=academic] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--paper-grain-opacity);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.48' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
 html[data-mode=academic] .masthead h1,html[data-mode=academic] .section-head h2{
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='.28'/%3E%3C/svg%3E");
@@ -184,7 +183,7 @@ html[data-mode=academic][data-wake-phase] .masthead h1,html[data-mode=academic][
 html[data-wake-phase] .writing-entry h3 a::after{transform:scaleX(0)}
 html[data-wake-phase] .portrait{opacity:1!important}
 html[data-mode=personal][data-wake-phase] .portrait{filter:none!important}
-html[data-mode=academic][data-wake-phase] .portrait{filter:grayscale(1)!important}
+html[data-mode=academic][data-wake-phase] .portrait{filter:none!important}
 html[data-wake-phase]::view-transition-group(*),html[data-wake-phase]::view-transition-old(*),html[data-wake-phase]::view-transition-new(*){animation:none!important}
 /* Persistent, pointer-transparent photograph; two real faces, not mirrored text
    or a blend between faces. Geometry follows the destination portrait. */

@@ -17,7 +17,7 @@
     "description": "Cryptography research, papers, and technical writing.",
     "portrait": "assets/profile-portrait.jpg",
     "portraitAlt": "Portrait of Lillian Wang",
-    "email": "",
+    "email": "lilly.lezhi@gmail.com",
     "cv": "",
     "github": "https://github.com/Skyler-Cloud",
     "education": [
@@ -55,10 +55,10 @@
   "personal": {
     "bio": "Hello! I’m interested in mathematics, computer science, cryptography, and making things. This is a little collection of what I’m learning, thinking about, and creating.",
     "description": "A little collection of what I’m learning, thinking about, and creating.",
-    "portrait": "assets/profile-portrait.jpg",
-    "portraitAlt": "Portrait of Lillian Wang",
-    "email": "",
-    "contact": "",
+    "portrait": "assets/personal-profile.webp",
+    "portraitAlt": "Lillian Wang surrounded by purple illuminated lanterns",
+    "email": "lilly.lezhi@gmail.com",
+    "contact": "Reach out to me here :D",
     "homeGalleryLimit": 5
   }
 }
