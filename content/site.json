@@ -49,6 +49,16 @@
         "url": "https://www.dci.mit.edu/projects/designing-payment-tokens-for-safety-integrity-interoperability-and-usability",
         "pdf": "https://www.jpmorgan.com/kinexys/documents/designing-payment-tokens-for-safety-integrity-interoperability-usability.pdf",
         "code": "https://github.com/mit-dci/payment-tokens"
+      },
+      {
+        "id": "sc22-sparse-dnn-tvm",
+        "title": "Efficient Sparse Deep Neural Network Computation on GPU with TVM",
+        "authors": "Lillian Wang, Avik Malladi, Yuede Ji",
+        "venue": "SC22 Research Posters · University of North Texas REU",
+        "year": 2022,
+        "summary": "Optimizing sparse deep neural network inference on CPUs and GPUs using Apache TVM's compilation and scheduling capabilities, with comparisons against existing implementations.",
+        "url": "https://www.sc22.supercomputing.org/proceedings/tech_poster/tech_poster_pages/rpost146.html",
+        "pdf": "https://sc22.supercomputing.org/proceedings/tech_poster/poster_files/rpost146s3-file2.pdf"
       }
     ]
   },
