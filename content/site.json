@@ -21,7 +21,18 @@
     "cv": "assets/resume.pdf",
     "github": "https://github.com/Skyler-Cloud",
     "education": [],
-    "papers": []
+    "papers": [
+      {
+        "id": "sc22-sparse-dnn-tvm",
+        "title": "Efficient Sparse Deep Neural Network Computation on GPU with TVM",
+        "authors": "Lillian Wang, Avik Malladi, Yuede Ji",
+        "venue": "SC22 Research Posters · University of North Texas REU",
+        "year": 2022,
+        "summary": "Optimizing sparse deep neural network inference on CPUs and GPUs using Apache TVM's compilation and scheduling capabilities, with comparisons against existing implementations.",
+        "url": "https://www.sc22.supercomputing.org/proceedings/tech_poster/tech_poster_pages/rpost146.html",
+        "pdf": "https://sc22.supercomputing.org/proceedings/tech_poster/poster_files/rpost146s3-file2.pdf"
+      }
+    ]
   },
   "personal": {
     "bio": "Hello! I’m interested in mathematics, computer science, cryptography, and making things. This is a little collection of what I’m learning, thinking about, and creating.",
